@@ -102,7 +102,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:clamp(46px,9vw,98px);line-
 .stat>span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 
 /* highlights */
-.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.hl{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}
 .card{padding:28px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
 .card:before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--a2) 18%,transparent),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
 .card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--a1) 50%,var(--border))}
@@ -220,7 +220,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:900px){
-  .hl,.skills{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr}
   .tiles{grid-template-columns:repeat(2,1fr)}
   .tiles .tile:last-child{grid-column:auto}
   .page{padding-top:112px}
@@ -235,6 +235,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
   .cta-sm{display:none}
 }
 @media(max-width:560px){
+  .hl{grid-template-columns:1fr}
   .job>button{flex-direction:column}
   .right{width:100%;justify-content:space-between;flex-direction:row-reverse}
   .mstats{grid-template-columns:1fr}
@@ -367,7 +368,7 @@ footer{border-top:1px solid var(--border)}
           <a class="btn ghost" href="#/contact" data-k="touch">Get in touch</a>
           <button class="btn ghost dl" id="pdfBtn" type="button"><span data-k="pdf">Save CV as PDF</span> <svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
         </div>
-        <div class="stats" id="stats"></div>
+        <div class="hl" id="hl"></div>
       </div>
     </section>
     <section class="explore">
@@ -389,7 +390,6 @@ footer{border-top:1px solid var(--border)}
         <p class="rv" id="summary"></p>
         <div class="facts glass rv" style="--d:.1s" id="facts"></div>
       </div>
-      <div class="hl" id="hl"></div>
       <div class="pager" data-page="about"></div>
     </div></section>
   </div>
@@ -466,7 +466,8 @@ const D = {
     metrics: [
       { value: 'B2B & Field Sales Experience', label: 'Retail, real estate, packaging & consumer goods.' },
       { value: 'CRM & Reporting Tools', label: 'A customer reactivation CRM and Excel / Google Sheets dashboards built for B2B sales teams.' },
-      { value: 'Founding Sales Manager', label: 'Helped launch a new B2B wholesale operation at Al Qirsh Group: field visits and ordering-app onboarding.' }
+      { value: 'Founding Sales Manager', label: 'Helped launch a new B2B wholesale operation at Al Qirsh Group: field visits and ordering-app onboarding.' },
+      { value: 'Data Analysis & Automation', label: 'Data cleaning and sales reports with Excel, Python and AI tools.' }
     ]
   },
   projects: [
@@ -533,7 +534,8 @@ const A = {
     metrics:[
       {value:'خبرة في مبيعات B2B والمبيعات الميدانية',label:'التجزئة والعقارات والتغليف والسلع الاستهلاكية.'},
       {value:'أدوات CRM والتقارير',label:'نظام CRM لاسترجاع العملاء ولوحات متابعة في Excel وGoogle Sheets لفرق مبيعات B2B.'},
-      {value:'مدير مبيعات (فريق التأسيس)',label:'ساهمت في إطلاق عملية جملة B2B جديدة في Al Qirsh Group: زيارات ميدانية وتسجيل التجار على تطبيق الطلبات.'}
+      {value:'مدير مبيعات (فريق التأسيس)',label:'ساهمت في إطلاق عملية جملة B2B جديدة في Al Qirsh Group: زيارات ميدانية وتسجيل التجار على تطبيق الطلبات.'},
+      {value:'تحليل البيانات والأتمتة',label:'تنظيف البيانات وتقارير المبيعات باستخدام Excel وPython وأدوات الذكاء الاصطناعي.'}
     ] },
   projects:[
     { id:'elbitaar-crm', number:'01', title:'نظام CRM لاسترجاع العملاء (Elbitaar)', role:'مصمم ومطوّر CRM', category:'أدوات CRM والاحتفاظ بالعملاء',
@@ -658,8 +660,6 @@ function build(){
   $('#yr').textContent = new Date().getFullYear();
   $('#fcopy').textContent = `${d.header.name} · ${t.footer}`;
 
-  const counters = [{n:6,suf:'+'},{n:6,suf:''},{n:4,suf:''}];
-  $('#stats').innerHTML = counters.map((c,i)=>`<div class="stat glass rv" style="--d:${.1*i+.4}s"><b dir="ltr"><span class="grad-text" data-n="${c.n}" data-fmt="0">0</span><span class="grad-text">${c.suf}</span></b><span>${esc(t.counters[i])}</span></div>`).join('');
 
   const eduShort = L === 'en' ? d.education[0].degree.replace("Bachelor's Degree in ","BA, ") : t.factVals[1];
   const vals = [t.factVals[0], eduShort, d.header.specialties.join(' · '), t.factVals[3]];
